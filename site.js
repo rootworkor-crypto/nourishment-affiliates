@@ -10,10 +10,10 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-copy
   var t=el.textContent;function fb(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);toast('Selected. Press copy.')}
   try{navigator.clipboard.writeText(t).then(function(){toast('Copied')},fb)}catch(x){fb()}});
 
-var PAGES=[['join','index.html','Join'],['shop','shop.html','Shop'],['kit','kit.html','Affiliate kit'],['terms','terms.html','Terms']];
+var PAGES=[['join','index.html','Join'],['shop','shop.html','Shop'],['kit','kit.html','Affiliate kit'],['terms','terms.html','Terms'],['resources','resources.html','Resources']];
 var page=document.body.dataset.page;
 $('#top').innerHTML='<a class="brand" href="index.html"><i></i>'+esc(C.name)+' Affiliates</a><nav aria-label="Pages">'+PAGES.map(function(p){return '<a href="'+p[1]+'"'+(p[0]===page?' aria-current="page"':'')+'>'+p[2]+'</a>'}).join('')+'</nav>';
-document.title=({join:'Affiliate Program',shop:'Packages',kit:'Affiliate Kit',terms:'Program Terms'})[page]+' | '+C.name;
+document.title=({join:'Affiliate Program',shop:'Packages',kit:'Affiliate Kit',terms:'Program Terms',resources:'Resources'})[page]+' | '+C.name;
 $('#foot').innerHTML='© '+new Date().getFullYear()+' '+esc(C.name)+'. Independent affiliate program. '+FDA+(C.contact?' Questions: '+esc(C.contact):'');
 
 
